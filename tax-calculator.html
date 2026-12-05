@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="robots" content="noindex, nofollow" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Bay Area Anime Music Donation Planner — How Much Could Giving Save You?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@600;700&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f6f4ee; --surface:#fff; --surface-2:#efede6; --ink:#1b2420; --muted:#5d6a62;
+    --line:#ddd9cc; --accent:#0e5e4a; --accent-ink:#fff; --accent-soft:#e2efe9;
+    --gold:#8a5f00; --gold-soft:#faf0d7; --red:#8f1d12; --red-soft:#fdecea;
+    --shadow:0 10px 30px rgba(27,36,32,.08); --radius:14px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#101512; --surface:#1a211d; --surface-2:#232b26; --ink:#e9edea; --muted:#a3b0a7; --line:#333d36; --accent:#3ecf9a; --accent-ink:#0b1511; --accent-soft:#1d2f27; --gold:#e2b04a; --gold-soft:#2e2a1a; --red:#ff9a8a; --red-soft:#3a1f1a; --shadow:0 10px 30px rgba(0,0,0,.35); }
+  }
+  *{box-sizing:border-box} [hidden]{display:none!important}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Public Sans",system-ui,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
+  a{color:var(--accent)}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px 48px}
+  @media(max-width:560px){.wrap{padding:0 16px 36px}}
+  /* NOT TAX ADVICE banner - top, can't miss it */
+  .not-advice{margin:20px 0 0;font-size:.9rem;line-height:1.5;color:var(--muted)}
+  .not-advice strong{color:var(--red)}
+  .news{margin-top:14px;background:var(--gold-soft);border:1.5px solid var(--gold);border-radius:12px;padding:14px 18px}
+  .news strong{display:block;font-size:.95rem;color:var(--gold)}
+  .news p{margin:4px 0 0;font-size:.92rem;line-height:1.5}
+  .donate-highlight{margin-top:12px;background:var(--accent-soft);border:1px solid var(--accent);border-radius:10px;padding:10px 14px;display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap}
+  .donate-highlight .donate-text{flex:1 1 300px;min-width:0}
+  .donate-highlight .donate-text strong{display:block;font-size:.95rem;line-height:1.3}
+  .donate-highlight .donate-text span{display:block;font-size:.86rem;color:var(--muted);line-height:1.4;margin-top:1px}
+  .donate-highlight .donate-cta{margin-top:0;font-size:.88rem;padding:8px 14px;flex-shrink:0}
+  .donate-cta{display:inline-block;margin-top:10px;background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:.92rem;line-height:1.3;text-decoration:none;padding:10px 16px;border-radius:9px}
+  .donate-cta:hover{text-decoration:underline}
+  .donate-cta:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+  header.top{padding:22px 0 6px}
+  h1{font-family:"Spectral",Georgia,serif;font-size:clamp(1.6rem,4vw,2.2rem);line-height:1.12;margin:0;font-weight:700}
+  .lede{font-size:1.02rem;color:var(--muted);max-width:720px;margin:0}
+  .lede strong{color:var(--ink)}
+  .layout{display:grid;grid-template-columns:1fr;gap:20px;margin-top:20px}
+  @media(min-width:960px){.layout{grid-template-columns:1fr 1fr;align-items:start}.results{position:sticky;top:20px}}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:26px 28px}
+  @media(max-width:560px){.card{padding:20px 18px}}
+  .card h2{font-family:"Spectral",Georgia,serif;font-size:1.22rem;margin:0 0 14px}
+  .sub{color:var(--muted);font-size:.92rem;margin:0 0 14px}
+  .seg{display:grid;grid-template-columns:1fr 1fr;gap:5px;background:var(--surface-2);border:1px solid var(--line);border-radius:11px;padding:5px;margin-bottom:6px}
+  .seg button{border:0;background:transparent;border-radius:8px;padding:9px 8px;font:inherit;font-weight:700;font-size:.9rem;color:var(--muted);cursor:pointer;min-height:42px}
+  .seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.1);outline:2px solid var(--accent);outline-offset:-2px}
+  .control{padding:16px 0 13px;border-top:1px solid var(--line)}
+  .control-head{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:0}
+  .control label{font-weight:700;font-size:.95rem;line-height:1.3}
+  .hint{font-size:.83rem;color:var(--muted);margin:3px 0 0;max-width:520px;line-height:1.45}
+  .hint-bullets{margin:6px 0 0;padding-left:18px;font-size:.84rem;color:var(--muted);max-width:520px;line-height:1.5}
+  .hint-bullets li{margin:5px 0;padding-left:2px}
+  .hint-bullets li::marker{color:var(--accent);font-weight:800}
+  .hint-bullets strong{color:var(--ink)}
+  .money{display:flex;align-items:center;gap:3px;background:var(--surface-2);border:1px solid var(--line);border-radius:9px;padding:4px 10px;flex-shrink:0}
+  .money span{color:var(--muted);font-weight:700;font-size:.95rem}
+  .money input{border:0;background:transparent;font:inherit;font-weight:800;font-size:1rem;width:88px;text-align:right;color:var(--ink);min-height:1.9rem;padding:0}
+  .money input:focus{outline:none} .money:focus-within{outline:2px solid var(--accent);outline-offset:1px}
+  /* slider + its min/max labels share one row, so each control is one line shorter */
+  .slider-row{display:flex;align-items:center;gap:10px;margin-top:7px}
+  .slider-row input[type="range"]{flex:1;min-width:0}
+  .slider-row .rs{font-size:.72rem;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+  .slider-row .rs-max{text-align:right}
+  input[type="range"]{width:100%;accent-color:var(--accent);height:32px;cursor:pointer;margin:0}
+  .range-scale{display:flex;justify-content:space-between;font-size:.68rem;color:var(--muted);margin-top:-3px}
+  .optin{border:1px solid var(--line);border-radius:12px;background:var(--surface-2);padding:14px 16px;margin:16px 0 2px}
+  .optin p{margin:0 0 6px;font-weight:700;font-size:.9rem}
+  .optin label{display:flex;align-items:center;gap:9px;font-size:.9rem;font-weight:600;cursor:pointer;padding:7px 2px;min-height:38px;line-height:1.35}
+  .optin label+label{border-top:1px dashed var(--line)}
+  .optin input{width:18px;height:18px;accent-color:var(--accent);flex-shrink:0;margin:0}
+  .optin small{display:block;font-weight:400;color:var(--muted);font-size:.83rem}
+  .checks label{display:flex;align-items:center;gap:9px;font-size:.9rem;font-weight:600;cursor:pointer;padding:7px 4px;min-height:38px}
+  .checks input{width:18px;height:18px;accent-color:var(--accent)}
+  /* donations */
+  .donate-box{margin-top:22px;border:2px solid var(--accent);border-radius:14px;overflow:hidden}
+  .donate-head{background:var(--accent-soft);padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px 14px;flex-wrap:wrap}
+  .donate-head h3{margin:0;font-family:"Spectral",Georgia,serif;font-size:1.12rem;line-height:1.25;flex:1 1 220px;min-width:0}
+  .donate-head p{margin:4px 0 0;font-size:.88rem;color:var(--muted)}
+  .donate-head .donate-cta{margin-top:0;flex-shrink:0;min-width:116px;text-align:center;padding:10px 22px;font-size:1rem;border-radius:9px}
+  .control.donate{background:var(--accent-soft);border-top:1px dashed var(--line);padding:16px 18px 14px}
+  .control.donate .control-head{align-items:flex-start}
+  .control.donate .money{margin-top:1px}
+  .control.donate .money{background:var(--surface)}
+  .new2026{background:var(--gold-soft);border-top:1px dashed var(--line);padding:12px 18px;font-size:.88rem;line-height:1.5}
+  .new2026 strong{color:var(--gold)}
+  .new2026 .star{color:var(--gold);font-size:1.1rem;line-height:1;vertical-align:-1px;margin-right:3px}
+  /* results */
+  .hero{border:2px solid var(--accent);border-radius:14px;padding:22px 24px;background:var(--surface)}
+  @media(max-width:560px){.hero{padding:18px}}
+  .hero .kicker{font-size:.76rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--accent);margin:0}
+  .hero .title{font-size:1.1rem;font-weight:700;margin:6px 0 0}
+  .hero .big{font-size:2.35rem;font-weight:800;line-height:1.05;margin:5px 0 0;color:var(--accent);font-variant-numeric:tabular-nums}
+  .hero .sub2{font-size:.92rem;color:var(--muted);margin:7px 0 0;line-height:1.5} .hero .sub2 strong{color:var(--ink)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+  .cell{background:var(--surface-2);border-radius:10px;padding:13px 15px}
+  .cell .k{font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0}
+  .cell .v{font-size:1.28rem;font-weight:800;margin:3px 0 0;font-variant-numeric:tabular-nums}
+  .cell .n{font-size:.8rem;color:var(--muted);margin:3px 0 0;line-height:1.4}
+  .compare{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
+  .rowline{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:.95rem}
+  .rowline:last-child{border-bottom:0} .rowline b{white-space:nowrap} .rowline .lbl{color:var(--muted)} .rowline.total{font-weight:800} .rowline.total .lbl{color:var(--ink)}
+  .note{font-size:.9rem;background:var(--gold-soft);border:1px solid var(--gold);border-radius:10px;padding:14px 16px;margin:18px 0 0;line-height:1.5}
+  /* itemize vs standard verdict boxes */
+  .verdicts{margin-top:20px}
+  .verdicts h3{font-family:"Spectral",Georgia,serif;font-size:1.1rem;margin:0 0 14px}
+  .verdicts .intro{font-size:.88rem;color:var(--muted);margin:0 0 10px}
+  .verdict-grid{display:grid;grid-template-columns:1fr;gap:12px}
+  @media(min-width:520px){.verdict-grid{grid-template-columns:1fr 1fr}}
+  .verdict{border:1.5px solid var(--line);border-radius:12px;padding:18px 20px;background:var(--surface)}
+  .verdict.itemized{border-color:var(--accent);background:var(--accent-soft)}
+  .verdict .vk{font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0}
+  .verdict .vbadge{display:inline-block;margin-top:9px;font-size:.8rem;font-weight:800;letter-spacing:.02em;padding:5px 10px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);color:var(--ink)}
+  .verdict.itemized .vbadge{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+  .verdict .vtitle{font-size:1.05rem;font-weight:800;margin:10px 0 0;line-height:1.3}
+  .verdict .vnums{font-size:.88rem;margin:10px 0 0;font-variant-numeric:tabular-nums;line-height:1.55}
+  .verdict .vnums span{color:var(--muted)}
+  .verdict .vwhy{font-size:.88rem;color:var(--muted);margin:9px 0 0;line-height:1.5}
+  .verdict .vwhy strong{color:var(--ink)}
+  .totals{margin-top:14px}
+  .totals .stat{background:var(--surface-2);border-radius:11px;padding:12px 14px;margin-bottom:8px}
+  .totals .stat.main{background:var(--accent);color:var(--accent-ink)}
+  .totals .k{font-size:.74rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;opacity:.9;margin:0}
+  .totals .v{font-size:1.5rem;font-weight:800;margin:2px 0 0} .totals .n{font-size:.82rem;opacity:.9;margin:2px 0 0}
+  .simple{margin-top:18px}
+  .simple h3{font-family:"Spectral",Georgia,serif;font-size:1.1rem;margin:0 0 8px}
+  .simple ol,.simple ul{margin:0;padding-left:20px;color:var(--muted);font-size:.93rem} .simple li{margin:6px 0} .simple li strong{color:var(--ink)}
+  footer{margin-top:22px}
+  .footer-advice{background:var(--red-soft);border:1.5px solid var(--red);border-radius:10px;padding:12px 14px;font-size:.9rem}
+  .fine{font-size:.82rem;color:var(--muted);margin-top:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <p class="not-advice"><strong>⚠ This is not tax advice.</strong> This planner can help estimate how donating to Bay Area Anime Music (BAAM) could lower your tax. For your own return, check with a qualified tax preparer or CPA.</p>
+
+  <header class="top">
+    <h1>How much could donating to Bay Area Anime Music save you?</h1>
+  </header>
+
+  <div class="news">
+    <strong>News: BAAM is now a 501(c)(3) nonprofit, retroactive for all of 2026.</strong>
+    <p>Money you already spent on BAAM-related activities this year can count as a noncash donation — BAAM can give you a tax receipt for it. This doesn't include the value of your time or professional services. Questions or receipts: <a href="mailto:donations@bayareaanimemusic.org">donations@bayareaanimemusic.org</a></p>
+  </div>
+
+  <div class="donate-highlight">
+    <div class="donate-text">
+      <strong>Donate to Bay Area Anime Music</strong>
+      <span>Donations directly fund future shows, jam sessions, building our community, and more!</span>
+    </div>
+    <a class="donate-cta" href="https://www.zeffy.com/en-US/donation-form/support-bay-area-anime-music?source=org-page" target="_blank" rel="noopener">Make a cash donation →</a>
+  </div>
+
+  <div class="layout">
+    <!-- CONTROLS -->
+    <section class="card" aria-label="Your numbers">
+      <h2>1. About you</h2>
+
+      <div class="seg" role="group" aria-label="Filing status">
+        <button type="button" id="btnSingle" aria-pressed="true">Just me (single)</button>
+        <button type="button" id="btnJoint" aria-pressed="false">Married, filing together</button>
+      </div>
+
+      <div class="control">
+        <div class="control-head">
+          <div><label for="rSalary">Pay from your job</label><p class="hint">Your total pay for the year, before tax. If married, add both of you together.</p></div>
+          <div class="money"><span>$</span><input id="nSalary" type="number" inputmode="numeric" min="0" step="1000" value="0" aria-label="Pay in dollars"></div>
+        </div>
+        <div class="slider-row"><span class="rs">$0</span><input type="range" id="rSalary" min="0" max="750000" step="1000" value="0"><span class="rs rs-max">$750k+</span></div>
+      </div>
+
+      <div class="control">
+        <div class="control-head">
+          <div><label for="rPretax">Money you put into a 401(k)</label></div>
+          <div class="money"><span>$</span><input id="nPretax" type="number" inputmode="numeric" min="0" step="500" value="0" aria-label="401k in dollars"></div>
+        </div>
+        <div class="slider-row"><span class="rs">$0</span><input type="range" id="rPretax" min="0" max="24500" step="500" value="0"><span class="rs rs-max" id="pretaxMaxLabel">$24,500 max</span></div>
+      </div>
+
+      <div class="control">
+        <div class="control-head">
+          <div><label for="rGains">Capital gains</label><p class="hint">Profit from selling stocks, crypto, or property you held for over a year. Separate from your pay.</p></div>
+          <div class="money"><span>$</span><input id="nGains" type="number" inputmode="numeric" min="0" step="500" value="0" aria-label="Capital gains in dollars"></div>
+        </div>
+        <div class="slider-row"><span class="rs">$0</span><input type="range" id="rGains" min="0" max="500000" step="500" value="0"><span class="rs rs-max">$500k</span></div>
+      </div>
+
+      <div class="optin">
+        <p>Only show what applies to you</p>
+        <label><input type="checkbox" id="cProperty"> <span>I own a home / property</span></label>
+        <label><input type="checkbox" id="cMedical"> <span>I have big medical bills</span></label>
+      </div>
+
+      <div class="control" id="propControl" hidden>
+        <div class="control-head">
+          <div><label for="rProp">Property tax you paid</label><p class="hint">Tax you paid on your home this year.</p></div>
+          <div class="money"><span>$</span><input id="nProp" type="number" inputmode="numeric" min="0" step="250" value="0"></div>
+        </div>
+        <div class="slider-row"><span class="rs">$0</span><input type="range" id="rProp" min="0" max="40000" step="250" value="0"><span class="rs rs-max">$40k</span></div>
+      </div>
+
+      <div class="control" id="mortControl" hidden>
+        <div class="control-head">
+          <div><label for="rMort">Mortgage interest you paid</label><p class="hint">Interest part of your home loan payments this year.</p></div>
+          <div class="money"><span>$</span><input id="nMort" type="number" inputmode="numeric" min="0" step="250" value="0"></div>
+        </div>
+        <div class="slider-row"><span class="rs">$0</span><input type="range" id="rMort" min="0" max="40000" step="250" value="0"><span class="rs rs-max">$40k</span></div>
+      </div>
+
+      <div class="control" id="medicalControl" hidden>
+        <div class="control-head">
+          <div><label for="rOther">Medical bills you paid</label><p class="hint">Big medical costs you paid yourself.</p></div>
+          <div class="money"><span>$</span><input id="nOther" type="number" inputmode="numeric" min="0" step="250" value="0"></div>
+        </div>
+        <div class="slider-row"><span class="rs">$0</span><input type="range" id="rOther" min="0" max="30000" step="250" value="0"><span class="rs rs-max">$30k</span></div>
+      </div>
+
+      <!-- DONATIONS -->
+      <div class="donate-box">
+        <div class="donate-head">
+          <h3>2. Your giving to Bay Area Anime Music</h3>
+          <a class="donate-cta" href="https://www.zeffy.com/en-US/donation-form/support-bay-area-anime-music?source=org-page" target="_blank" rel="noopener">Donate</a>
+        </div>
+        <p class="new2026"><span class="star" aria-hidden="true">★</span><strong>New in 2026:</strong> Non-itemizers can deduct <strong>$1,000 per person</strong> for cash donations with the standard deduction.</p>
+        <div class="control donate">
+          <div class="control-head">
+            <div><label for="rGive">Cash donation</label><p class="hint">Cash, card, or check given directly to Bay Area Anime Music</p></div>
+            <div class="money"><span>$</span><input id="nGive" type="number" inputmode="numeric" min="0" step="100" value="0"></div>
+          </div>
+          <div class="slider-row"><span class="rs">$0</span><input type="range" id="rGive" min="0" max="50000" step="100" value="0"><span class="rs rs-max">$50k</span></div>
+        </div>
+        <div class="control donate">
+          <div class="control-head">
+            <div><label for="rGiveNc">Noncash donation</label><p class="hint">Not cash — things of value you gave, or money you spent that BAAM did <strong>not</strong> pay you back. The unreimbursed amount is your noncash donation. Examples:</p><ul class="hint-bullets"><li><strong>Money on your own card, with a receipt</strong> — for BAAM shows, events, and planning: supplies, flyers, food, gas, parking, or required rehearsal space</li><li><strong>Item gifts</strong> — for example, music equipment or instruments you gave to BAAM, or figures and other prizes for BAAM contests, at what they're worth</li></ul><ul class="hint-bullets"><li>This box is only about money and things — it doesn't include <strong>the value of your time or professional services</strong>.</li></ul></div>
+            <div class="money"><span>$</span><input id="nGiveNc" type="number" inputmode="numeric" min="0" step="50" value="0"></div>
+          </div>
+          <div class="slider-row"><span class="rs">$0</span><input type="range" id="rGiveNc" min="0" max="30000" step="50" value="0"><span class="rs rs-max">$30k</span></div>
+        </div>
+      </div>
+
+      <div class="checks" style="margin-top:14px">
+        <label><input type="checkbox" id="cSenior1"> I am 65 or older</label>
+        <label id="senior2Wrap" hidden><input type="checkbox" id="cSenior2"> My spouse is 65 or older</label>
+      </div>
+    </section>
+
+    <!-- RESULTS -->
+    <section class="card results" aria-label="Your result">
+      <div class="hero" role="status">
+        <p class="kicker">Your result — tax saved by giving</p>
+        <p class="title">You gave <span id="giveTotalHero">$0</span></p>
+        <p class="big" id="saveTotal">$0</p>
+        <p class="sub2" id="saveSub">Add some giving on the left to see what you might save.</p>
+
+        <div class="grid2">
+          <div class="cell"><p class="k">Saved on federal tax</p><p class="v" id="saveFed">$0</p></div>
+          <div class="cell"><p class="k">Saved on California tax</p><p class="v" id="saveCA">$0</p></div>
+          <div class="cell"><p class="k">What giving really cost you</p><p class="v" id="saveNetCost">$0</p><p class="n">What you gave minus tax saved</p></div>
+          <div class="cell"><p class="k">You get back</p><p class="v" id="saveRate">—</p><p class="n">For every $1 you gave</p></div>
+        </div>
+
+        <div class="grid2">
+          <div class="cell"><p class="k">From cash donations</p><p class="v" id="saveCashPart">$0 saved</p></div>
+          <div class="cell"><p class="k">From noncash donations</p><p class="v" id="saveCwaPart">$0 saved</p></div>
+        </div>
+
+        <div class="compare">
+          <div class="rowline"><span class="lbl">Tax if you gave $0</span><b id="taxNoGive">$0</b></div>
+          <div class="rowline"><span class="lbl">Tax with your giving</span><b id="taxWithGive">$0</b></div>
+          <div class="rowline total"><span class="lbl">You save</span><b id="taxDiffLine">$0</b></div>
+        </div>
+        <p class="note" id="saveNote">Try this: set “Cash donation” to $1,000 and watch this box.</p>
+      </div>
+
+    </section>
+  </div>
+
+  <section class="card verdicts" aria-label="Which would save you more — standard or itemized?">
+        <h3>Which would save you more — standard or itemized?</h3>
+        <p class="intro">This is an estimate, not a filing choice. Based on what you entered, here’s what the calculator used:</p>
+        <div class="verdict-grid">
+          <div class="verdict" id="fedVerdictBox">
+            <p class="vk">Federal tax</p>
+            <span class="vbadge" id="fedVerdictBadge">Standard deduction</span>
+            <p class="vtitle" id="fedVerdictTitle">You did not itemize in this estimate</p>
+            <p class="vnums" id="fedVerdictNums"></p>
+            <p class="vwhy" id="fedVerdictWhy"></p>
+          </div>
+          <div class="verdict" id="caVerdictBox">
+            <p class="vk">California tax</p>
+            <span class="vbadge" id="caVerdictBadge">Standard deduction</span>
+            <p class="vtitle" id="caVerdictTitle">You did not itemize in this estimate</p>
+            <p class="vnums" id="caVerdictNums"></p>
+            <p class="vwhy" id="caVerdictWhy"></p>
+          </div>
+        </div>
+  </section>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var $=function(id){return document.getElementById(id)};
+  var fmt=function(n){return "$"+Math.round(n).toLocaleString("en-US")};
+  var FED_STD={single:16100,joint:32200}, CA_STD={single:5900,joint:11800};
+  var PRETAX_LIMIT={single:24500,joint:49000}, CA_CREDIT={single:158,joint:316};
+  var CHARITY_CAP={single:1000,joint:2000};
+  var SALT_CAP_BASE=40400, SALT_FLOOR=10000, SALT_PHASE=505000, SS_BASE=184500;
+  var FED_BRACKETS={single:[[12400,.10],[50400,.12],[105700,.22],[201775,.24],[256225,.32],[640600,.35],[Infinity,.37]],joint:[[24800,.10],[100800,.12],[211400,.22],[403550,.24],[512450,.32],[768700,.35],[Infinity,.37]]};
+  var CA_BRACKETS={single:[[11456,.01],[27157,.02],[42861,.04],[59498,.06],[75197,.08],[384109,.093],[460927,.103],[768213,.113],[Infinity,.123]],joint:[[22912,.01],[54314,.02],[85722,.04],[118996,.06],[150394,.08],[768218,.093],[921854,.103],[1536426,.113],[Infinity,.123]]};
+  function taxOn(t,b){var tax=0,prev=0;for(var i=0;i<b.length;i++){var top=b[i][0],r=b[i][1];if(t<=prev)break;tax+=(Math.min(t,top)-prev)*r;prev=top}return tax}
+  var CG_THRESH0={single:49450,joint:98900}, CG_THRESH20={single:545500,joint:613700};
+  function fedTaxWithGains(agiTotal,deductionTotal,capGainsTotal,seniorBonusAmt,st){
+    var taxable=Math.max(0,agiTotal-deductionTotal-seniorBonusAmt);
+    var gainsInTaxable=Math.min(Math.max(0,capGainsTotal),taxable);
+    var ordinaryTaxable=taxable-gainsInTaxable;
+    var tax=taxOn(ordinaryTaxable,FED_BRACKETS[st]);
+    if(gainsInTaxable>0){
+      var remaining=gainsInTaxable;
+      var space0=Math.max(0,CG_THRESH0[st]-ordinaryTaxable);
+      var at0=Math.min(remaining,space0); remaining-=at0;
+      var space15=Math.max(0,CG_THRESH20[st]-ordinaryTaxable-at0);
+      var at15=Math.min(remaining,space15); tax+=at15*0.15; remaining-=at15;
+      tax+=remaining*0.20;
+    }
+    return tax;
+  }
+  var status="single";
+  var fields=[{r:"rSalary",n:"nSalary"},{r:"rGains",n:"nGains"},{r:"rPretax",n:"nPretax"},{r:"rProp",n:"nProp"},{r:"rMort",n:"nMort"},{r:"rGive",n:"nGive"},{r:"rGiveNc",n:"nGiveNc"},{r:"rOther",n:"nOther"}];
+  fields.forEach(function(f){var range=$(f.r),num=$(f.n);range.addEventListener("input",function(){num.value=range.value;calc()});num.addEventListener("input",function(){var v=parseFloat(num.value)||0;if(v<=parseFloat(range.max))range.value=v;calc()});num.addEventListener("change",function(){if(!(parseFloat(num.value)>=0))num.value=0;calc()})});
+  $("cSenior1").addEventListener("change",calc); $("cSenior2").addEventListener("change",calc);
+  function zero(r,n){$(r).value=0;$(n).value=0}
+  function syncOptional(){var p=$("cProperty").checked,m=$("cMedical").checked;$("propControl").hidden=!p;$("mortControl").hidden=!p;$("medicalControl").hidden=!m;if(!p){zero("rProp","nProp");zero("rMort","nMort")}if(!m){zero("rOther","nOther")}calc()}
+  $("cProperty").addEventListener("change",syncOptional); $("cMedical").addEventListener("change",syncOptional);
+  function setStatus(s){status=s;$("btnSingle").setAttribute("aria-pressed",s==="single"?"true":"false");$("btnJoint").setAttribute("aria-pressed",s==="joint"?"true":"false");$("senior2Wrap").hidden=(s!=="joint");var cap=PRETAX_LIMIT[s];var rP=$("rPretax"),nP=$("nPretax");rP.max=cap;nP.max=cap;if((parseFloat(nP.value)||0)>cap){nP.value=cap;rP.value=cap}$("pretaxMaxLabel").textContent=(s==="single")?"$24,500 max":"$49,000 max";calc()}
+  $("btnSingle").addEventListener("click",function(){setStatus("single")}); $("btnJoint").addEventListener("click",function(){setStatus("joint")});
+  function money(v){return Math.max(0,parseFloat(v)||0)}
+  function calc(){
+    var salary=money($("nSalary").value);
+    var capGains=money($("nGains").value);
+    var pretax=Math.min(money($("nPretax").value),salary,PRETAX_LIMIT[status]);
+    var prop=$("cProperty").checked?money($("nProp").value):0;
+    var mort=$("cProperty").checked?money($("nMort").value):0;
+    var giveCash=money($("nGive").value), giveNc=money($("nGiveNc").value), give=giveCash+giveNc;
+    var other=$("cMedical").checked?money($("nOther").value):0;
+    var joint=(status==="joint"), agi=Math.max(0,salary-pretax)+capGains, magi=agi;
+    function caTaxFor(ded){var tx=Math.max(0,agi-ded);var t=Math.max(0,taxOn(tx,CA_BRACKETS[status])-CA_CREDIT[status]);if(tx>1000000)t+=(tx-1000000)*0.01;return{taxable:tx,tax:t}}
+    var caItemized=prop+mort+give+other;
+    var caStdPath=caTaxFor(CA_STD[status]), caItemPath=caTaxFor(caItemized);
+    var caItemizeWins=caItemPath.tax<caStdPath.tax-0.5;
+    var caTax=Math.min(caStdPath.tax,caItemPath.tax);
+    var saltPaid=prop+caTax, saltCap=SALT_CAP_BASE;
+    if(magi>SALT_PHASE) saltCap=Math.max(SALT_FLOOR,SALT_CAP_BASE-0.30*(magi-SALT_PHASE));
+    var saltDed=Math.min(saltPaid,saltCap);
+    var seniors=($("cSenior1").checked?1:0)+(joint&&$("cSenior2").checked?1:0);
+    var seniorBonus=0; if(seniors>0) seniorBonus=Math.max(0,seniors*6000-0.06*Math.max(0,magi-(joint?150000:75000)));
+    var charityStd=Math.min(giveCash,CHARITY_CAP[status]);
+    var dedStd=FED_STD[status]+charityStd;
+    var taxStd=fedTaxWithGains(agi,dedStd,capGains,seniorBonus,status);
+    var charityFloor=0.005*agi, charityItem=Math.max(0,give-charityFloor);
+    var fedItemized=saltDed+mort+charityItem+other;
+    var taxItem=fedTaxWithGains(agi,fedItemized,capGains,seniorBonus,status);
+    var itemizeWins=taxItem<taxStd-0.5;
+    var fedTax=Math.min(taxStd,taxItem);
+    var ss=0.062*Math.min(salary,SS_BASE), med=0.0145*salary+0.009*Math.max(0,salary-(joint?250000:200000)), sdi=0.013*salary, payroll=ss+med+sdi;
+    var totalIncome=salary+capGains, totalTax=fedTax+caTax+payroll, takeHome=totalIncome-pretax-totalTax;
+    function scenario(gC,gN){var g=gC+gN;var caIt=prop+mort+g+other;var cTax=Math.min(caTaxFor(CA_STD[status]).tax,caTaxFor(caIt).tax);var sDed=Math.min(prop+cTax,saltCap);var chStd=Math.min(gC,CHARITY_CAP[status]);var tStd=fedTaxWithGains(agi,FED_STD[status]+chStd,capGains,seniorBonus,status);var chIt=Math.max(0,g-charityFloor);var fIt=sDed+mort+chIt+other;var tIt=fedTaxWithGains(agi,fIt,capGains,seniorBonus,status);return{fed:Math.min(tStd,tIt),ca:cTax}}
+    var base=scenario(0,0), cashOnly=scenario(giveCash,0);
+    var saveFed=Math.max(0,base.fed-fedTax), saveCA=Math.max(0,base.ca-caTax), saveTot=saveFed+saveCA;
+    var saveCashPart=Math.max(0,(base.fed+base.ca)-(cashOnly.fed+cashOnly.ca));
+    var saveCwaPart=Math.max(0,saveTot-saveCashPart);
+    var taxNoGive=base.fed+base.ca+payroll;
+    // render
+    $("giveTotalHero").textContent=fmt(give)+(give>0?" ("+fmt(giveCash)+" cash + "+fmt(giveNc)+" noncash)":"");
+    $("saveTotal").textContent=fmt(saveTot);
+    if(give<=0){$("saveSub").textContent="Add some giving on the left to see what you might save."}
+    else if(saveTot<=0.5){$("saveSub").innerHTML="You gave <strong>"+fmt(give)+"</strong>, but at these numbers it saves <strong>$0</strong> in tax. See the yellow note below."}
+    else{$("saveSub").innerHTML="If you gave $0, your tax would be about <strong>"+fmt(taxNoGive)+"</strong>. With your giving, it's about <strong>"+fmt(totalTax)+"</strong>. So giving really cost you <strong>"+fmt(give-saveTot)+"</strong>, not the full "+fmt(give)+"."}
+    $("saveFed").textContent=fmt(saveFed); $("saveCA").textContent=fmt(saveCA);
+    $("saveNetCost").textContent=fmt(Math.max(0,give-saveTot));
+    $("saveRate").textContent=give>0?Math.round(saveTot/give*100)+"¢ per $1":"—";
+    $("saveCashPart").textContent=fmt(saveCashPart)+" saved";
+    $("saveCwaPart").textContent=fmt(saveCwaPart)+" saved";
+    $("taxNoGive").textContent=fmt(taxNoGive); $("taxWithGive").textContent=fmt(totalTax); $("taxDiffLine").textContent=fmt(saveTot);
+    if(give<=0){$("saveNote").textContent="Try this: set “Cash donation” to $1,000 and watch this box."}
+    else if(saveTot<=0.5 && giveNc>0 && giveCash<=0){$("saveNote").innerHTML="<strong>Why $0?</strong> Noncash donations only save tax when your total costs are high enough. Try adding a cash donation, or adding home costs if you have them."}
+    else if(saveTot<=0.5){$("saveNote").innerHTML="<strong>Why $0?</strong> At these numbers, giving doesn't lower your tax yet. Giving more, or having home costs, can change that."}
+    else if(!itemizeWins && !caItemizeWins){$("saveNote").innerHTML="<strong>Where the saving comes from:</strong> The first "+fmt(CHARITY_CAP[status])+" of cash donations can lower your federal tax, even without a home or big bills. Noncash donations don't add saving until your costs are higher."}
+    else{$("saveNote").innerHTML="<strong>Where the saving comes from:</strong> Your giving is high enough to count when you itemize"+(caItemizeWins?" — in California too, where it counts in full.":" .")+" That's why each extra $1 saves more now."}
+    // itemize vs standard verdict boxes
+    var fedBox=$("fedVerdictBox"), caBox=$("caVerdictBox");
+    fedBox.classList.toggle("itemized",itemizeWins); caBox.classList.toggle("itemized",caItemizeWins);
+    $("fedVerdictBadge").textContent=itemizeWins?"Itemized deduction":"Standard deduction";
+    $("fedVerdictTitle").textContent=itemizeWins?"You did itemize in this estimate":"You did not itemize in this estimate";
+    $("fedVerdictNums").innerHTML="<span>Standard deduction:</span> <strong>"+fmt(dedStd)+"</strong>"+(charityStd>0?" (includes "+fmt(charityStd)+" of cash giving)":"")+"<br><span>Itemized total:</span> <strong>"+fmt(fedItemized)+"</strong>";
+    if(itemizeWins){$("fedVerdictWhy").innerHTML="Your own costs add up to <strong>more</strong> than the standard deduction, so itemizing lowers your federal tax more. Your giving counts here."}
+    else if(giveCash>0){$("fedVerdictWhy").innerHTML="Your own costs don't beat the standard deduction yet, so we used the standard deduction. The first "+fmt(CHARITY_CAP[status])+" of <strong>cash</strong> giving can still lower federal tax on top of it. Noncash giving doesn't add more until itemizing wins."}
+    else if(giveNc>0){$("fedVerdictWhy").innerHTML="Your own costs don't beat the standard deduction yet, so we used the standard deduction. That is why noncash giving saves <strong>$0</strong> federally right now — it only counts when you itemize."}
+    else{$("fedVerdictWhy").innerHTML="Your own costs don't beat the standard deduction yet, so we used the standard deduction. Add home costs, medical bills, or giving and watch if this flips."}
+    $("caVerdictBadge").textContent=caItemizeWins?"Itemized deduction":"Standard deduction";
+    $("caVerdictTitle").textContent=caItemizeWins?"You did itemize in this estimate":"You did not itemize in this estimate";
+    $("caVerdictNums").innerHTML="<span>Standard deduction:</span> <strong>"+fmt(CA_STD[status])+"</strong><br><span>Itemized total:</span> <strong>"+fmt(caItemized)+"</strong>";
+    if(caItemizeWins){$("caVerdictWhy").innerHTML="Your own costs add up to <strong>more</strong> than California's standard deduction — California's bar is lower, so this flips sooner. Your giving counts in full here."}
+    else{$("caVerdictWhy").innerHTML="Your own costs don't beat California's standard deduction yet, so we used the standard deduction. Giving doesn't lower California tax until itemizing wins here."}
+  }
+  calc();
+})();
+</script>
+</body>
+</html>
